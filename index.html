@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Secret Birthday Mission 🎂</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradient { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+
+        /* Countdown Timer Style */
+        #timer-display {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: #ff4757;
+            padding: 10px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 100;
+        }
+
+        .slide {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 80%;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        .active { display: block; animation: zoomIn 0.5s; }
+        @keyframes zoomIn { from { transform: scale(0); } to { transform: scale(1); } }
+
+        .floating { position: absolute; font-size: 30px; bottom: -50px; animation: fly 5s linear infinite; }
+        @keyframes fly { to { transform: translateY(-110vh) rotate(360deg); } }
+
+        button {
+            background: #2f3542; color: white; border: none; padding: 10px 20px;
+            border-radius: 5px; cursor: pointer; margin-top: 15px;
+        }
+
+        /* The Jumping Button */
+        #jump-btn { position: relative; transition: 0.1s; }
+
+        /* Lock Screen */
+        #lock-screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: black; color: lime; z-index: 9999;
+            flex-direction: column; justify-content: center; align-items: center; font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="timer-display">WBSITE DESTROYING IN: <br><span id="countdown"></span></div>
+
+    <div class="slide active" id="s1">
+        <h1>Mission: Birthday 🕵️‍♀️</h1>
+        <p>This message will self-destruct in March 2026.</p>
+        <button onclick="next(2)">Start Mission</button>
+    </div>
+
+    <div class="slide" id="s2">
+        <h2>Who is the Best? 👑</h2>
+        <p>I wanted to show you a photo of the most amazing person in the world...</p>
+        <div style="height: 150px; background: #000; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #444;">
+            <i>(Look at your reflection in the screen)</i>
+        </div>
+        <p><b>Yes, it's YOU!</b></p>
+        <button onclick="next(3)">Next</button>
+    </div>
+
+    <div class="slide" id="s3">
+        <h2>Prove Your Speed! ⚡</h2>
+        <p>Click the button to unlock the next part!</p>
+        <div style="height: 120px;">
+            <button id="jump-btn" onmouseover="jump()" onclick="next(4)">CLICK ME</button>
+        </div>
+    </div>
+
+    <div class="slide" id="s4">
+        <h2>The Final Secret 🎁</h2>
+        <p>You have passed all tests. Click below to share your "Gift Link" with the world!</p>
+        <button onclick="startTroll()" style="background: #ff4757;">SHARE LINK</button>
+    </div>
+
+    <div id="lock-screen">
+        <h1 style="color: red;">⚠️ SYSTEM OVERLOAD</h1>
+        <p>Attempting to share private birthday data...</p>
+        <p>Status: <span id="percent">0</span>%</p>
+        <p>Sending alert to: [YOUR NAME]</p>
+    </div>
+
+    <script>
+        // Idea 6: Countdown to March 21, 2026
+        const target = new Date("March 21, 2026 23:59:59").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = target - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('countdown').innerHTML = `${days}d ${hours}h ${mins}m ${secs}s`;
+            if (diff < 0) document.body.innerHTML = "<h1>THIS SITE HAS SELF-DESTRUCTED.</h1>";
+        }, 1000);
+
+        function next(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+        }
+
+        // Idea 3: Jumping Button
+        let jumpCount = 0;
+        function jump() {
+            if(jumpCount < 5) {
+                const btn = document.getElementById('jump-btn');
+                btn.style.top = Math.random() * 50 + "px";
+                btn.style.left = (Math.random() * 200 - 100) + "px";
+                jumpCount++;
+            }
+        }
+
+        // Troll Lock
+        function startTroll() {
+            document.getElementById('lock-screen').style.display = 'flex';
+            let p = 0;
+            let timer = setInterval(() => {
+                p++;
+                document.getElementById('percent').innerText = p;
+                if(p >= 100) {
+                    clearInterval(timer);
+                    alert("TROLLED! 😂 I've been notified you tried to share my site! Happy Birthday!");
+                    location.reload();
+                }
+            }, 50);
+        }
+
+        // Flying Items
+        setInterval(() => {
+            const el = document.createElement('div');
+            el.className = 'floating';
+            el.innerHTML = ['🕯️', '🎈', '✨', '🎂'][Math.floor(Math.random()*4)];
+            el.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+        }, 400);
+    </script>
+</body>
+</html>
